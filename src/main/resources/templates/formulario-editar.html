@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar materia</title>
+</head>
+<body>
+<h1>Editar materia</h1>
+<form th:action="@{/materias/editar}" th:object="${materia}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <label>Nombre materia:</label>
+    <br>
+    <input type="text" th:field="*{nombre}" required>
+    <br>
+    <label>Creditos:</label>
+    <br>
+    <input type="number" th:field="*{creditos}"></input>
+    <br>
+    <input type="submit" value="Guardar">
+    <a th:href="@{/materias}">Cancelar</a>
+</form>
+</body>
+</html>

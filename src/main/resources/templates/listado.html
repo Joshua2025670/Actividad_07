@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Materias</title>
+</head>
+<body>
+    <h1>Listado de Materias</h1>
+    <a th:href="@{/materias/nueva}">Agregar materia</a>
+    <br/>
+    <table>
+        <style>
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            th, td {
+                border: 1px solid black;
+                padding: 8px;
+                text-align: left;
+            }
+            th{
+                background-color: #f2f2f2;
+            }
+            caption{
+                font-size: 1.5em;
+                margin: 10px 0;
+            }
+        </style>
+        <tr>
+            <th>id</th>
+            <th>Nombre</th>
+            <th>Creditos</th>
+            <th>Acciones</th>
+        </tr>
+        <tr th:each="materia:${materias}">
+            <td th:text="${materia.id}"></td>
+            <td th:text="${materia.nombre}">X</td>
+            <td th:text="${materia.creditos}"></td>
+            <td>
+                <a th:href="@{'/materias/actualizar/'+${materia.getId()}}">Actualizar materia</a>
+                <a th:href="@{'/materias/eliminar/'+${materia.getId()}}">Eliminar materia</a>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
